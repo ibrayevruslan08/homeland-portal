@@ -2,7 +2,7 @@
 window.CC = {
   updated: '2026-11-11',
   /* Google Apps Script web-app URL (see backend/SETUP.md). */
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbwR8u5GSYVT70IXI7F2sMNa0LQ7m5MRPlA5vbPJLAZ7tf0Lq-1t0pnR75a_E7wbcVAS/exec',
   company: {
     name: 'Homeland Investments',
     short: 'Homeland',
