@@ -880,7 +880,7 @@ window.addEventListener('hashchange', render);
 /* ---------- events ---------- */
 document.addEventListener('click', async e => {
   const row = e.target.closest('tr[data-sel]'); if (row && !e.target.closest('a,button')) {F.sel = row.dataset.sel; store.set('hl-filter', F); const y = window.scrollY; rerenderUnits(); window.scrollTo(0, y); return}
-  const t = e.target.closest('[data-act],[data-f] button'); if (!t) return;
+  const t = e.target.closest('[data-act],[data-f] button,[data-ex] button'); if (!t) return;
   if (t.dataset.act === 'pstrip') {const p = PJ[t.dataset.p]; if (p.noPrice) {location.hash = '#/p/' + p.id; return} F.p = F.p === p.id ? 'all' : p.id; F.ph = 'all'; F.t = 'all'; SHOWN = 48; store.set('hl-filter', F); rerenderUnits(); return}
   if (t.closest('[data-ex="first"]') && t.dataset.v) {OFFER.tfirst = t.dataset.v === '1'; saveDraft(); const y = window.scrollY; render(); window.scrollTo(0, y); return}
   if (t.closest('[data-f]') && !t.dataset.act) {const f = t.closest('[data-f]').dataset.f; F[f] = t.dataset.v; if (f === 'p') {F.ph = 'all'; F.t = 'all'} SHOWN = 48; store.set('hl-filter', F); rerenderUnits(); return}
